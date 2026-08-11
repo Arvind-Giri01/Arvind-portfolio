@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#0F1830"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="0%" r="70%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+
+  <!-- grid pattern -->
+  <g stroke="#1E293B" stroke-width="1" opacity="0.5">
+    <line x1="0" y1="150" x2="1200" y2="150"/>
+    <line x1="0" y1="480" x2="1200" y2="480"/>
+  </g>
+
+  <!-- terminal window -->
+  <g transform="translate(760,140)">
+    <rect width="360" height="300" rx="16" fill="#101827" stroke="#243349" stroke-width="1.5"/>
+    <rect width="360" height="40" rx="16" fill="#151F32"/>
+    <rect width="360" height="20" y="20" fill="#151F32"/>
+    <circle cx="24" cy="20" r="6" fill="#F87171"/>
+    <circle cx="46" cy="20" r="6" fill="#FACC15"/>
+    <circle cx="68" cy="20" r="6" fill="#4ADE80"/>
+    <text x="24" y="80" font-family="monospace" font-size="15" fill="#38BDF8">arvind@dev ~ $ whoami</text>
+    <text x="24" y="108" font-family="monospace" font-size="15" fill="#94A3B8">Full Stack Developer</text>
+    <text x="24" y="150" font-family="monospace" font-size="15" fill="#38BDF8">$ status</text>
+    <text x="24" y="178" font-family="monospace" font-size="15" fill="#4ADE80">✓ Available for hire</text>
+  </g>
+
+  <!-- eyebrow -->
+  <text x="80" y="180" font-family="monospace" font-size="20" fill="#38BDF8" letter-spacing="2">PORTFOLIO · GHAZIABAD, INDIA</text>
+
+  <!-- name -->
+  <text x="80" y="270" font-family="Arial, sans-serif" font-size="72" font-weight="800" fill="#F1F5F9">Arvind Kumar</text>
+
+  <!-- title -->
+  <text x="80" y="330" font-family="Arial, sans-serif" font-size="32" font-weight="500" fill="url(#brand)">Full Stack Developer &amp; AI/ML Enthusiast</text>
+
+  <!-- description -->
+  <text x="80" y="390" font-family="Arial, sans-serif" font-size="20" fill="#8896AC">React · Node.js · MongoDB · Gemini AI</text>
+
+  <!-- bottom bar -->
+  <rect x="80" y="500" width="56" height="6" rx="3" fill="url(#brand)"/>
+  <text x="80" y="550" font-family="monospace" font-size="18" fill="#8896AC">arvindkumar.dev</text>
+</svg>
