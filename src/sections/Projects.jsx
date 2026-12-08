@@ -22,7 +22,7 @@ function ProjectCard({ project }) {
             className="w-full aspect-[8/5] object-cover"
             loading="lazy"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120] via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120] via-transparent to-transparent opacity-25" />
         </div>
       )}
 
