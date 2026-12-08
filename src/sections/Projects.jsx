@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { FiExternalLink, FiGithub, FiCode } from 'react-icons/fi'
-import { projects, miniProjects, filters } from '../data/projects'
+import { FiExternalLink, FiGithub } from 'react-icons/fi'
+import { projects, filters } from '../data/projects'
 
 function ProjectCard({ project }) {
   return (
@@ -27,51 +27,55 @@ function ProjectCard({ project }) {
       )}
 
       <div className="p-6 sm:p-7 flex flex-col flex-1">
-      <p className="font-mono text-xs text-accent">{project.tagline}</p>
-      <h3 className="font-display font-semibold text-xl text-white mt-2">{project.title}</h3>
-      <p className="mt-3 text-sm text-slate-400 leading-relaxed flex-1">{project.description}</p>
+        <p className="font-mono text-xs text-accent">{project.tagline}</p>
+        <h3 className="font-display font-semibold text-xl text-white mt-2">{project.title}</h3>
+        <p className="mt-3 text-sm text-slate-400 leading-relaxed flex-1">{project.description}</p>
 
-      <div className="flex flex-wrap gap-2 mt-5">
-        {project.tech.map((t) => (
-          <span key={t} className="text-xs font-mono px-2.5 py-1 rounded-full bg-white/5 text-slate-300">
-            {t}
-          </span>
-        ))}
-      </div>
-
-      <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 mt-5 text-xs text-muted">
-        {project.features.map((f) => (
-          <li key={f} className="flex gap-1.5 items-center">
-            <span className="h-1 w-1 rounded-full bg-accent shrink-0" />
-            {f}
-          </li>
-        ))}
-      </ul>
-
-      <div className="flex gap-3 mt-6">
-        {project.liveUrl ? (
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-brand-gradient px-4 py-2 text-xs font-medium text-white hover:opacity-90 transition-opacity"
-          >
-            Live Demo <FiExternalLink size={14} />
-          </a>
-        ) : (
-          <span className="inline-flex items-center gap-2 rounded-full bg-white/5 px-4 py-2 text-xs font-medium text-muted cursor-not-allowed">
-            Live Demo <FiExternalLink size={14} />
-          </span>
+        {project.tech.length > 0 && (
+          <div className="flex flex-wrap gap-2 mt-5">
+            {project.tech.map((t) => (
+              <span key={t} className="text-xs font-mono px-2.5 py-1 rounded-full bg-white/5 text-slate-300">
+                {t}
+              </span>
+            ))}
+          </div>
         )}
-        <a
-          href={project.githubUrl || '#'}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-2 rounded-full glass px-4 py-2 text-xs font-medium text-slate-200 hover:text-accent transition-colors"
-        >
-          GitHub <FiGithub size={14} />
-        </a>
-      </div>
+
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 mt-5 text-xs text-muted">
+          {project.features.map((f) => (
+            <li key={f} className="flex gap-1.5 items-center">
+              <span className="h-1 w-1 rounded-full bg-accent shrink-0" />
+              {f}
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex gap-3 mt-6">
+          {project.liveUrl ? (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-brand-gradient px-4 py-2 text-xs font-medium text-white hover:opacity-90 transition-opacity"
+            >
+              Live Demo <FiExternalLink size={14} />
+            </a>
+          ) : (
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/5 px-4 py-2 text-xs font-medium text-muted cursor-not-allowed">
+              Live Demo <FiExternalLink size={14} />
+            </span>
+          )}
+          {project.githubUrl && (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full glass px-4 py-2 text-xs font-medium text-slate-200 hover:text-accent transition-colors"
+            >
+              GitHub <FiGithub size={14} />
+            </a>
+          )}
+        </div>
       </div>
     </motion.div>
   )
@@ -125,34 +129,6 @@ export default function Projects() {
       {visible.length === 0 && (
         <p className="text-center text-muted mt-10">No projects in this category yet.</p>
       )}
-
-      <div className="mt-16">
-        <p className="font-display text-lg text-white text-center mb-8">Mini Projects</p>
-        <div className="grid sm:grid-cols-3 gap-6">
-          {miniProjects.map((p, i) => (
-            <motion.div
-              key={p.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ delay: i * 0.1, duration: 0.5 }}
-              whileHover={{ y: -4 }}
-              className="glass rounded-xl p-5"
-            >
-              <FiCode className="text-accent" size={22} />
-              <h4 className="font-display font-medium text-white mt-3">{p.title}</h4>
-              <p className="text-xs text-muted mt-2 leading-relaxed">{p.description}</p>
-              <div className="flex flex-wrap gap-1.5 mt-4">
-                {p.tech.map((t) => (
-                  <span key={t} className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/5 text-slate-400">
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
     </section>
   )
 }
