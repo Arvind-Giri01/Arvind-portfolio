@@ -1,7 +1,39 @@
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { FiDownload, FiArrowRight } from 'react-icons/fi'
 import { FaReact, FaNodeJs, FaPython, FaGithub } from 'react-icons/fa'
 import { SiMongodb } from 'react-icons/si'
+
+const roles = ['Full Stack Developer', 'React Developer', 'Node.js Developer', 'AI/ML Enthusiast']
+
+function useTypewriter(words, speed = 70, pause = 1400) {
+  const [text, setText] = useState('')
+  const [wordIndex, setWordIndex] = useState(0)
+  const [deleting, setDeleting] = useState(false)
+
+  useEffect(() => {
+    const current = words[wordIndex % words.length]
+    let timeout
+
+    if (!deleting && text === current) {
+      timeout = setTimeout(() => setDeleting(true), pause)
+    } else if (deleting && text === '') {
+      setDeleting(false)
+      setWordIndex((i) => i + 1)
+    } else {
+      timeout = setTimeout(
+        () => {
+          setText((t) => (deleting ? current.slice(0, t.length - 1) : current.slice(0, t.length + 1)))
+        },
+        deleting ? speed / 2 : speed
+      )
+    }
+
+    return () => clearTimeout(timeout)
+  }, [text, deleting, wordIndex, words, speed, pause])
+
+  return text
+}
 
 const floatIcons = [
   { Icon: FaReact, top: '10%', left: '4%', delay: 0, color: '#61DAFB' },
@@ -12,6 +44,8 @@ const floatIcons = [
 ]
 
 export default function Hero() {
+  const typed = useTypewriter(roles)
+
   return (
     <section
       id="home"
@@ -47,21 +81,23 @@ export default function Hero() {
             Hi, I'm <span className="text-gradient">Arvind Kumar</span>
           </h1>
 
-          <div className="mt-4 min-h-9 font-mono text-lg sm:text-xl text-slate-300">
-            <span aria-hidden="true" className="text-accent">{'>'}</span>{' '}
-            Software Engineer | Full-Stack &amp; Applied AI
+          <div className="mt-4 h-9 font-mono text-lg sm:text-xl text-slate-300">
+            <span className="text-accent">{'>'}</span> {typed}
+            <span className="inline-block w-[2px] h-5 bg-accent ml-1 align-middle animate-blink" />
           </div>
 
           <p className="mt-6 max-w-xl text-slate-400 leading-relaxed">
-            I build full-stack web applications and evaluate AI systems. My work spans React
-            interfaces, Node.js APIs, and MongoDB, as well as LLM evaluation, coding-agent
-            assessment, and automated validation.
+            I design and ship full-stack products end to end — clean React interfaces, secure
+            Node.js APIs, and thoughtful MongoDB data models. Lately I've been layering AI into
+            that stack, from resume intelligence tools to computer vision experiments.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-muted font-mono">
             <span>📍 Ghaziabad, India</span>
             <span className="hidden sm:inline">·</span>
-            <span>🎓 B.Tech in CSE (IoT), 2026</span>
+            <span>🎓 B.Tech CSE (IoT), 2026</span>
+            <span className="hidden sm:inline">·</span>
+            <span>💼 2 Internships completed</span>
           </div>
 
           <div className="mt-9 flex flex-wrap gap-4">
@@ -98,8 +134,7 @@ export default function Hero() {
             </div>
             <div className="p-5 font-mono text-sm space-y-2 text-slate-300">
               <p><span className="text-accent">arvind@dev</span> <span className="text-slate-500">~</span> $ whoami</p>
-              <p className="text-slate-400">Software Engineer · Full-Stack Development · AI/ML Engineer</p>
-              <p className="text-slate-400">200+ tasks across 4 projects as a Handshake AI Fellow</p>
+              <p className="text-slate-400">Full Stack Developer · AI/ML Enthusiast</p>
               <p className="mt-3"><span className="text-accent">arvind@dev</span> <span className="text-slate-500">~</span> $ cat stack.json</p>
               <p className="text-slate-400">{'{ "frontend": "React", "backend": "Node.js", "db": "MongoDB", "ai": "Gemini" }'}</p>
               <p className="mt-3"><span className="text-accent">arvind@dev</span> <span className="text-slate-500">~</span> $ status</p>
