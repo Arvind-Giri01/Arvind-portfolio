@@ -1,9 +1,9 @@
 import { motion } from 'framer-motion'
-import { FiBriefcase, FiFolder, FiCpu, FiAward } from 'react-icons/fi'
+import { FiCheckCircle, FiFolder, FiCpu, FiAward } from 'react-icons/fi'
 
 const stats = [
-  { icon: FiBriefcase, value: '2+', label: 'Internships' },
-  { icon: FiFolder, value: '10+', label: 'Projects' },
+  { icon: FiCheckCircle, value: '200+', label: 'Handshake AI Tasks' },
+  { icon: FiFolder, value: '4', label: 'Handshake AI Projects' },
   { icon: FiCpu, value: 'Full Stack + AI', label: 'Skill Set' },
   { icon: FiAward, value: '2026', label: 'B.Tech Graduate' },
 ]
@@ -29,19 +29,27 @@ export default function About() {
         >
           <p className="text-accent font-mono text-sm">01 · About Me</p>
           <h2 className="font-display font-bold text-3xl sm:text-4xl text-white mt-3">
-            Turning ideas into <span className="text-gradient">working software</span>
+            Software engineering and <span className="text-gradient">applied AI</span>
           </h2>
           <p className="mt-6 text-slate-400 leading-relaxed">
-            I'm a Full Stack Developer who enjoys owning a feature from database schema to pixel.
-            My day-to-day toolkit is HTML5, CSS3, JavaScript, React.js, Node.js, Express.js, and
-            MongoDB — and I pay as much attention to clean API design and authentication as I do
-            to how an interface feels to use.
+            I&apos;m a Software Engineer with a background in Computer Science and Engineering and
+            hands-on experience in full-stack development, AI evaluation, and software quality assurance.
           </p>
           <p className="mt-4 text-slate-400 leading-relaxed">
-            Outside of standard full-stack work, I'm drawn to intelligent systems: I've wired AI
-            models into production-style apps and experimented with computer vision and face
-            recognition. I stay close to modern engineering practices so the things I build stay
-            efficient, secure, and genuinely useful to the people using them.
+            As a Handshake AI Fellow, I completed 200+ tasks across four projects involving LLM
+            response evaluation, coding-agent assessment, and technical requirements validation.
+            I assessed accuracy, relevance, reasoning, and instruction-following, investigated issues
+            in code and model outputs, and provided structured feedback.
+          </p>
+          <p className="mt-4 text-slate-400 leading-relaxed">
+            I build full-stack applications using React, Node.js, Express, MongoDB, and REST APIs.
+            One example is ResumeIQ AI, a Gemini-powered application that analyzes resumes against
+            job descriptions and suggests improvements. My toolkit also includes Python, JavaScript,
+            Git, and automated testing.
+          </p>
+          <p className="mt-4 text-slate-400 leading-relaxed">
+            I&apos;m interested in roles where I can build reliable software and improve the quality of
+            AI systems through evaluation, testing, and data quality work.
           </p>
         </motion.div>
 

@@ -1,11 +1,7 @@
-import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { skillCategories } from '../data/skills'
 
 export default function Skills() {
-  const [active, setActive] = useState(skillCategories[0].id)
-  const category = skillCategories.find((c) => c.id === active)
-
   return (
     <section id="skills" className="section-padding bg-surface/40">
       <motion.div
@@ -21,59 +17,22 @@ export default function Skills() {
         </h2>
       </motion.div>
 
-      <div className="mt-12 max-w-4xl mx-auto glass rounded-2xl shadow-card overflow-hidden">
-        <div className="flex items-center gap-2 px-4 py-3 border-b border-white/5 overflow-x-auto">
-          <div className="flex gap-2 mr-3">
-            <span className="h-3 w-3 rounded-full bg-red-400/70" />
-            <span className="h-3 w-3 rounded-full bg-yellow-400/70" />
-            <span className="h-3 w-3 rounded-full bg-green-400/70" />
-          </div>
-          {skillCategories.map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => setActive(cat.id)}
-              className={`whitespace-nowrap rounded-md px-3 py-1.5 font-mono text-xs transition-colors ${
-                active === cat.id ? 'bg-brand-gradient text-white' : 'text-muted hover:text-slate-200'
-              }`}
-            >
-              {cat.label}
-            </button>
-          ))}
-        </div>
-
-        <div className="p-6 sm:p-8">
-          <p className="font-mono text-xs text-muted mb-6">
-            <span className="text-accent">$</span> {category.prompt}
-          </p>
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={category.id}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.3 }}
-              className="grid sm:grid-cols-2 gap-x-8 gap-y-6"
-            >
-              {category.skills.map((skill) => (
-                <div key={skill.name}>
-                  <div className="flex justify-between text-sm mb-2">
-                    <span className="text-slate-200">{skill.name}</span>
-                    <span className="text-muted font-mono">{skill.level}%</span>
-                  </div>
-                  <div className="h-2 rounded-full bg-white/5 overflow-hidden">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      whileInView={{ width: `${skill.level}%` }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 1, ease: 'easeOut' }}
-                      className="h-full rounded-full bg-brand-gradient"
-                    />
-                  </div>
-                </div>
+      <div className="mt-12 max-w-5xl mx-auto grid gap-5 md:grid-cols-2">
+        {skillCategories.map(({ label, skills }) => (
+          <article key={label} className="glass rounded-2xl p-5 sm:p-6 shadow-card">
+            <h3 className="font-display font-semibold text-lg text-white">{label}</h3>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {skills.map((skill) => (
+                <li
+                  key={skill}
+                  className="rounded-full bg-white/5 px-3 py-1.5 text-sm text-slate-200"
+                >
+                  {skill}
+                </li>
               ))}
-            </motion.div>
-          </AnimatePresence>
-        </div>
+            </ul>
+          </article>
+        ))}
       </div>
     </section>
   )

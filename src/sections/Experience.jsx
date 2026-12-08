@@ -14,48 +14,41 @@ export default function Experience() {
       >
         <p className="text-accent font-mono text-sm">03 · Experience</p>
         <h2 className="font-display font-bold text-3xl sm:text-4xl text-white mt-3">
-          Where I've <span className="text-gradient">put in the work</span>
+          Professional <span className="text-gradient">experience</span>
         </h2>
       </motion.div>
 
-      <div className="relative mt-16 max-w-3xl mx-auto">
-        <div className="absolute left-[19px] sm:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-accent via-accent2 to-transparent sm:-translate-x-1/2" />
+      <ol className="relative mt-12 max-w-3xl mx-auto space-y-6 before:absolute before:inset-y-3 before:left-4 before:w-px before:bg-gradient-to-b before:from-accent before:to-transparent">
+        {experience.map((job) => (
+          <motion.li
+            key={job.company}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.4 }}
+            className="relative pl-12 sm:pl-14"
+          >
+            <div aria-hidden="true" className="absolute left-0 top-5 flex size-8 items-center justify-center rounded-full bg-brand-gradient shadow-glow">
+              <FiBriefcase className="text-white" size={15} />
+            </div>
 
-        <div className="space-y-12">
-          {experience.map((job, i) => (
-            <motion.div
-              key={job.company}
-              initial={{ opacity: 0, x: i % 2 === 0 ? -30 : 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.6 }}
-              className={`relative flex sm:items-start gap-6 sm:gap-0 ${
-                i % 2 === 0 ? 'sm:flex-row' : 'sm:flex-row-reverse'
-              }`}
-            >
-              <div className="absolute left-0 sm:left-1/2 top-1 flex h-10 w-10 -translate-x-0 sm:-translate-x-1/2 items-center justify-center rounded-full bg-brand-gradient shadow-glow shrink-0">
-                <FiBriefcase className="text-white" size={16} />
-              </div>
-
-              <div className={`sm:w-1/2 ${i % 2 === 0 ? 'sm:pr-12' : 'sm:pl-12'} pl-16 sm:pl-0`}>
-                <div className="glass glow-border rounded-2xl p-6">
-                  <p className="font-mono text-xs text-accent">{job.period}</p>
-                  <h3 className="font-display font-semibold text-lg text-white mt-2">{job.role}</h3>
-                  <p className="text-sm text-muted mb-4">{job.company}</p>
-                  <ul className="space-y-2">
-                    {job.points.map((point) => (
-                      <li key={point} className="flex gap-2 text-sm text-slate-400">
-                        <span className="text-accent mt-1.5 h-1 w-1 rounded-full bg-accent shrink-0" />
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
+            <article className="glass glow-border rounded-2xl p-5 sm:p-6">
+              <header className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+                <div>
+                  <h3 className="font-display font-semibold text-lg text-white">{job.role}</h3>
+                  <p className="mt-1 text-sm text-slate-300">{job.company} · {job.type}</p>
                 </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
+                <p className="font-mono text-xs text-accent">{job.period}</p>
+              </header>
+              <ul className="mt-4 list-disc space-y-2 pl-4 text-sm leading-relaxed text-slate-400 marker:text-accent">
+                {job.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </article>
+          </motion.li>
+        ))}
+      </ol>
     </section>
   )
 }
