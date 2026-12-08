@@ -3,6 +3,7 @@ import { FiGithub, FiLinkedin, FiMail } from 'react-icons/fi'
 const quickLinks = [
   { href: '#about', label: 'About' },
   { href: '#skills', label: 'Skills' },
+  { href: '#experience', label: 'Experience' },
   { href: '#projects', label: 'Projects' },
   { href: '#contact', label: 'Contact' },
 ]
@@ -14,7 +15,8 @@ export default function Footer() {
         <div>
           <p className="font-display font-bold text-lg text-white">Arvind Kumar</p>
           <p className="mt-2 text-sm text-muted max-w-xs">
-            Full Stack Developer & AI/ML Enthusiast, building scalable products from Ghaziabad, India.
+            Software Engineer based in Ghaziabad, India. I build full-stack applications and evaluate
+            AI systems, including LLMs and coding agents.
           </p>
         </div>
 
