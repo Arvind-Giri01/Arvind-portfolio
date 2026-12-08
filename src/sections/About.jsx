@@ -29,7 +29,7 @@ export default function About() {
         >
           <p className="text-accent font-mono text-sm">01 · About Me</p>
           <h2 className="font-display font-bold text-3xl sm:text-4xl text-white mt-3">
-            Software engineering and <span className="text-gradient">applied AI</span>
+            Turning ideas into <span className="text-gradient">working software</span>
           </h2>
           <p className="mt-6 text-slate-400 leading-relaxed">
             I&apos;m a Software Engineer with a background in Computer Science and Engineering and
