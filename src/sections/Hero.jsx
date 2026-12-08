@@ -4,7 +4,7 @@ import { FiDownload, FiArrowRight } from 'react-icons/fi'
 import { FaReact, FaNodeJs, FaPython, FaGithub } from 'react-icons/fa'
 import { SiMongodb } from 'react-icons/si'
 
-const roles = ['Full Stack Developer', 'React Developer', 'Node.js Developer', 'AI/ML Enthusiast']
+const roles = ['Software Engineer', 'Full-Stack Developer', 'AI/ML Engineer']
 
 function useTypewriter(words, speed = 70, pause = 1400) {
   const [text, setText] = useState('')
@@ -87,17 +87,17 @@ export default function Hero() {
           </div>
 
           <p className="mt-6 max-w-xl text-slate-400 leading-relaxed">
-            I design and ship full-stack products end to end — clean React interfaces, secure
-            Node.js APIs, and thoughtful MongoDB data models. Lately I've been layering AI into
-            that stack, from resume intelligence tools to computer vision experiments.
+            I build full-stack web applications and evaluate AI systems. My work spans React
+            interfaces, Node.js APIs, and MongoDB, as well as LLM evaluation, coding-agent assessment,
+            and automated validation.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-muted font-mono">
             <span>📍 Ghaziabad, India</span>
             <span className="hidden sm:inline">·</span>
-            <span>🎓 B.Tech CSE (IoT), 2026</span>
+            <span>🎓 B.Tech in CSE (IoT), 2026</span>
             <span className="hidden sm:inline">·</span>
-            <span>💼 2 Internships completed</span>
+            <span>💼 200+ tasks across 4 projects as a Handshake AI Fellow</span>
           </div>
 
           <div className="mt-9 flex flex-wrap gap-4">
@@ -134,7 +134,7 @@ export default function Hero() {
             </div>
             <div className="p-5 font-mono text-sm space-y-2 text-slate-300">
               <p><span className="text-accent">arvind@dev</span> <span className="text-slate-500">~</span> $ whoami</p>
-              <p className="text-slate-400">Full Stack Developer · AI/ML Enthusiast</p>
+              <p className="text-slate-400">Software Engineer · AI/ML Enthusiast</p>
               <p className="mt-3"><span className="text-accent">arvind@dev</span> <span className="text-slate-500">~</span> $ cat stack.json</p>
               <p className="text-slate-400">{'{ "frontend": "React", "backend": "Node.js", "db": "MongoDB", "ai": "Gemini" }'}</p>
               <p className="mt-3"><span className="text-accent">arvind@dev</span> <span className="text-slate-500">~</span> $ status</p>
